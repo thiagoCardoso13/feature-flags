@@ -2,12 +2,10 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
 	<modelVersion>4.0.0</modelVersion>
-	<parent>
-		<groupId>com.thiago.flags</groupId>
-		<artifactId>feature-flags-parent</artifactId>
-		<version>1.0.0</version>
-	</parent>
+	<!-- No parent on purpose: a published POM must not point at one that is not published. -->
+	<groupId>com.thiago.flags</groupId>
 	<artifactId>flags-sdk</artifactId>
+	<version>1.0.0</version>
 	<name>flags-sdk</name>
 	<description>Java client for the feature flag service</description>
 	<properties>

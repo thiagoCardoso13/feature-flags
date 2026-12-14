@@ -13,9 +13,9 @@ A service (API and dashboard) and a Java SDK.
 <repository><id>jitpack.io</id><url>https://jitpack.io</url></repository>
 
 <dependency>
-  <groupId>com.github.thiagoCardoso13.feature-flags</groupId>
-  <artifactId>flags-sdk</artifactId>
-  <version>v1.0.0</version>
+  <groupId>com.github.thiagoCardoso13</groupId>
+  <artifactId>feature-flags</artifactId>
+  <version>v1.0.1</version>
 </dependency>
 ```
 

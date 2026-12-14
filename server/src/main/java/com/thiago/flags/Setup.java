@@ -6,7 +6,6 @@ import java.util.List;
 import java.util.Map;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
-import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
@@ -26,12 +25,10 @@ class Setup implements ApplicationRunner {
 
     private final FlagStore store;
     private final Settings settings;
-    private final JdbcClient db;
 
-    Setup(FlagStore store, Settings settings, JdbcClient db) {
+    Setup(FlagStore store, Settings settings) {
         this.store = store;
         this.settings = settings;
-        this.db = db;
     }
 
     @Override
@@ -43,11 +40,11 @@ class Setup implements ApplicationRunner {
             }
         });
         if (settings.publicDemo()) {
-            boolean empty = db.sql("SELECT count(*) FROM flags").query(Long.class).single() == 0;
-            if (empty) {
-                EXAMPLES.forEach(e -> store.create(e.key(), e.description(), "setup"));
-                EXAMPLES.forEach(e -> apply("production", e));
-            }
+            var existing = store.flags(Access.SANDBOX).stream().map(FlagStore.FlagView::key).toList();
+            EXAMPLES.stream().filter(e -> !existing.contains(e.key())).forEach(e -> {
+                store.create(e.key(), e.description(), "setup");
+                apply("production", e);
+            });
             resetSandbox();
         }
     }
