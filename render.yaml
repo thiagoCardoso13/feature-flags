@@ -1,0 +1,19 @@
+# The database lives at Neon. Secrets (sync: false) are set in the Render dashboard.
+services:
+  - type: web
+    name: feature-flags
+    runtime: docker
+    plan: free
+    region: frankfurt
+    healthCheckPath: /health
+    envVars:
+      - key: PUBLIC_DEMO
+        value: "true"
+      - key: DB_URL
+        sync: false # jdbc:postgresql://<host>/<database>?sslmode=require (direct, not pooled)
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: ADMIN_TOKEN
+        generateValue: true
