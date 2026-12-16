@@ -3,6 +3,9 @@
 Turn a feature on for a percentage of users and switch it off in milliseconds, without a deploy.
 A service (API and dashboard) and a Java SDK.
 
+**[Try the live dashboard](https://feature-flags-fdxb.onrender.com)**: change anything in the sandbox, it
+resets every hour. The free instance sleeps, so the first load can take about a minute.
+
 [![CI](https://github.com/thiagoCardoso13/feature-flags/actions/workflows/ci.yml/badge.svg)](https://github.com/thiagoCardoso13/feature-flags/actions/workflows/ci.yml)
 
 ![Raising a rollout in the dashboard](docs/demo.gif)
